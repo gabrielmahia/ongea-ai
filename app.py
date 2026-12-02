@@ -1,3 +1,5 @@
+import html
+
 import streamlit as st
 
 st.set_page_config(page_title="Ongea AI — Swahili Voice", page_icon="🎙️", layout="centered")
@@ -33,17 +35,17 @@ if st.button("🤖 Jibu", key="voice_btn") and q:
     if not API_KEY:
         st.error("API key not configured")
     else:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={API_KEY}"
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
         body = {"contents":[{"role":"user","parts":[{"text":q}]}],
                 "systemInstruction":{"parts":[{"text":"Jibu kwa Kiswahili rahisi na fupi. Tumia sentensi fupi. Epuka maneno magumu. Jibu kama unaongea na mtu ana simu ya kawaida."}]},
                 "generationConfig":{"temperature":0.3,"maxOutputTokens":300}}
         try:
             req = urllib.request.Request(url,data=json.dumps(body).encode(),
-                                         headers={"Content-Type":"application/json"},method="POST")
+                                         headers={"Content-Type":"application/json","x-goog-api-key":API_KEY},method="POST")
             with urllib.request.urlopen(req,timeout=30) as r:
                 ans = json.loads(r.read())["candidates"][0]["content"]["parts"][0]["text"]
             st.success("✅ Jibu:")
-            st.markdown(f'<div class="o-card" style="text-align:left">{ans.replace(chr(10),"<br>")}</div>',
+            st.markdown(f'<div class="o-card" style="text-align:left">{html.escape(ans).replace(chr(10),"<br>")}</div>',
                         unsafe_allow_html=True)
         except Exception as e:
             st.error(f"❌ {e}")
