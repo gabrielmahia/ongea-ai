@@ -38,5 +38,9 @@ streamlit run app.py
 
 OpenAI Whisper (Radford et al. 2022) has documented support for Swahili. The voice-first interface pattern is validated by USSD and SMS mHealth research in East Africa (PMC10562967).
 
+## IP & Collaboration
+
+MIT licensed. Feedback via GitHub Issues only — pull requests are not accepted. Full policy: [docs/architecture/IP_POLICY.md](docs/architecture/IP_POLICY.md). Citation: [CITATION.cff](CITATION.cff). Security reports: see [SECURITY.md](SECURITY.md).
+
 ---
 *gabrielmahia.ai | Part of the Swahili AI Infrastructure Stack*

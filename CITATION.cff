@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Ongea AI"
+abstract: "Voice-first Swahili AI interface: speech-to-text, text-to-speech and conversational AI for users who read slowly or not at all."
+authors:
+  - family-names: "Mahia"
+    given-names: "Gabriel"
+repository-code: "https://github.com/gabrielmahia/ongea-ai"
+license: "MIT"
+date-released: "2026-06-03"
